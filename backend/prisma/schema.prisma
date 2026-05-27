@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         Int         @id @default(autoincrement())
+  nome       String
+  email      String      @unique
+  senha      String
+  tipo       TipoUsuario @default(doador)
+  nascimento DateTime?
+  criadoEm   DateTime    @default(now()) @map("criado_em")
+  ong        Ong?
+
+  @@map("users")
+}
+
+model Ong {
+  id        Int        @id @default(autoincrement())
+  userId    Int        @unique @map("user_id")
+  nome      String
+  descricao String
+  categoria String
+  cidade    String
+  endereco  String
+  cnpj      String     @unique
+  pixChave  String     @map("pix_chave")
+  pixTipo   String     @map("pix_tipo")
+  status    StatusOng  @default(pendente)
+  email     String
+  telefone  String
+  instagram String?
+  foto      String?
+  criadoEm  DateTime   @default(now()) @map("criado_em")
+  campanhas Campanha[]
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("ongs")
+}
+
+model Campanha {
+  id         Int      @id @default(autoincrement())
+  ongId      Int      @map("ong_id")
+  titulo     String
+  descricao  String
+  meta       Decimal  @db.Decimal(12, 2)
+  arrecadado Decimal  @default(0) @db.Decimal(12, 2)
+  ativa      Boolean  @default(true)
+  criadoEm   DateTime @default(now()) @map("criado_em")
+  ong        Ong      @relation(fields: [ongId], references: [id], onDelete: Cascade)
+  doacoes    Doacao[]
+
+  @@map("campanhas")
+}
+
+model Doacao {
+  id         Int       @id @default(autoincrement())
+  campanhaId Int       @map("campanha_id")
+  paymentId  String    @unique @map("payment_id")
+  valor      Decimal   @db.Decimal(12, 2)
+  status     String    @default("pendente")
+  pagoEm     DateTime? @map("pago_em")
+  criadoEm   DateTime  @default(now()) @map("criado_em")
+  campanha   Campanha  @relation(fields: [campanhaId], references: [id], onDelete: Cascade)
+
+  @@map("doacoes")
+}
+
+enum TipoUsuario {
+  admin
+  ong
+  doador
+}
+
+enum StatusOng {
+  pendente
+  aprovado
+  rejeitado
+}

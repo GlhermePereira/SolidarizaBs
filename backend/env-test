@@ -1,0 +1,15 @@
+# Connect to Supabase via connection pooling
+DATABASE_URL="postgresql://postgres:postgres@postgres:5432/solidarizabs"
+
+JWT_SECRET="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0.KMUFsIDTnFmyG3nMiGM6H9FNFUROf3wh7SmqJp-QV30"
+JWT_EXPIRES_IN="7d"
+
+PORT=3001
+NODE_ENV=development
+
+BASE_URL="http://192.168.15.183:3001"
+FRONTEND_URL="http://192.168.15.183:5174"
+
+MP_ACCESS_TOKEN="TEST-5563938178712974-051211-1bdcedec30c6f05caf47a51ca74f8b72-175789457"
+
+

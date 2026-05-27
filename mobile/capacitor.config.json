@@ -1,0 +1,11 @@
+{
+  "appId": "com.solidarizabs.app",
+  "appName": "SolidarizaBS",
+  "webDir": "dist",
+
+  "server": {
+    "hostname": "app.solidarizabs",
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}
